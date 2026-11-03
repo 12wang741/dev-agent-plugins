@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dev-agent-plugins"
+version = "0.1.0"
+description = "与宿主无关的开发辅助插件（项目记忆、代码库地图、任务计划与 git 检查点、测试与 CI 诊断、PR 审查、依赖与安全）：MCP 服务 + DSH / Claude Code / Codex 适配"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "12wang741" }]
+dependencies = [
+  "pydantic>=2.5",
+  "requests>=2.31",
+  "packaging>=23",
+  "tree-sitter>=0.23",
+  "tree-sitter-python>=0.23",
+  "tree-sitter-javascript>=0.23",
+  "tree-sitter-typescript>=0.23",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pyyaml>=6", "mcp>=1.9"]
+
+[project.scripts]
+dev-agent-plugins = "dev_agent_plugins.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dev_agent_plugins = ["skills/*/SKILL.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

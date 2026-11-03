@@ -1,0 +1,9 @@
+{
+  "name": "dev-agent-plugins",
+  "version": "0.1.0",
+  "description": "开发辅助插件：项目记忆（约定 / 决定 / 坑，过期检测）、代码库地图（tree-sitter）、任务计划与 git 检查点、测试与 CI 诊断、PR 审查清单、依赖漏洞与升级建议（MCP + 技能）。",
+  "author": {"name": "12wang741"},
+  "repository": "https://github.com/12wang741/dev-agent-plugins",
+  "license": "MIT",
+  "keywords": ["mcp", "project-memory", "code-intelligence", "tree-sitter", "testing", "code-review", "dependencies", "osv"]
+}

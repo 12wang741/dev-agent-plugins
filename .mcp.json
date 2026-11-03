@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dev-agent": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--project", "${CLAUDE_PLUGIN_ROOT}", "dev-agent-plugins", "mcp"],
+      "env": {
+        "DAP_DATA_DIR": "${CLAUDE_PLUGIN_DATA}",
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@local/dev-agent-plugins-dsh",
+  "version": "0.1.0",
+  "description": "开发辅助插件（项目记忆、代码库地图、任务计划与检查点、测试与 CI 诊断、PR 审查、依赖与安全）：通过 MCP stdio 接入 DSH。",
+  "private": true,
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

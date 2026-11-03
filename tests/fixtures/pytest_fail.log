@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.2, pluggy-1.5.0
+collected 3 items
+
+tests/test_api.py .FE                                                    [100%]
+
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_client _________________________
+file /src/tests/test_api.py, line 12
+  def test_client(http_client):
+E       fixture 'http_client' not found
+>       available fixtures: cache, capfd, monkeypatch, tmp_path
+
+/src/tests/test_api.py:12
+=================================== FAILURES ===================================
+________________________________ test_total ____________________________________
+
+    def test_total():
+>       assert total([1, 2]) == 4
+E       assert 3 == 4
+E        +  where 3 = total([1, 2])
+
+tests/test_api.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_total - assert 3 == 4
+ERROR tests/test_api.py::test_client
+==================== 1 failed, 1 passed, 1 error in 0.05s =====================

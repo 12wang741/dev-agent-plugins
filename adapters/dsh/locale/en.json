@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dev Agent Plugins",
+    "description": "Project memory, codebase map, task plans with git checkpoints, test & CI diagnosis, PR review and dependency security over MCP."
+  }
+}

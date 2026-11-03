@@ -1,0 +1,16 @@
+ FAIL  src/sum.test.js
+  ● sum › adds numbers
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 3
+
+      3 | test('adds numbers', () => {
+    > 4 |   expect(sum(1, 2)).toBe(4);
+        |                     ^
+
+      at Object.toBe (src/sum.test.js:4:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total

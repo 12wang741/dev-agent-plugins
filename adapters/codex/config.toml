@@ -1,0 +1,8 @@
+# 追加到 ~/.codex/config.toml
+[mcp_servers.dev_agent]
+command = "dev-agent-plugins"
+args = ["mcp"]
+# Codex 默认不把所有环境变量传给 MCP 子进程；需要的变量列在这里（值从当前 shell 继承）。
+env_vars = ["DAP_DATA_DIR", "DAP_REPO", "DAP_TEST_COMMAND", "DAP_OFFLINE", "DAP_MEMORY_IN_INSTRUCTIONS"]
+# tests_run / plan_checkpoint 会跑完整测试，超时放宽。
+tool_timeout_sec = 900

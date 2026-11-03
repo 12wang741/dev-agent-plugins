@@ -1,0 +1,21 @@
+# DSH 配置型 bundle：插入已内置的 @deepseek-ai/dsh-mcp-client，以 stdio 启动 dev-agent-plugins。
+# 工具在 DSH 里显示为 mcp__dev_agent__<工具名>。
+# 服务的工作目录是启动 DSH 时的目录（即当前项目），项目记忆摘要在会话开始时通过 MCP instructions 注入系统提示。
+# DSH 会从子进程环境里清掉形如密钥的变量；这里只显式转交 DAP_* 配置（都不是密钥）。
+- insert:
+    - id: dev-agent-plugins-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: dev_agent
+        transport: stdio
+        command: dev-agent-plugins
+        args: ['mcp']
+        cwd: !!js process.cwd()
+        failOnStartupError: true
+        toolCallTimeoutMs: 900000
+        env:
+          DAP_DATA_DIR: !!js process.env.DAP_DATA_DIR ?? ''
+          DAP_REPO: !!js process.env.DAP_REPO ?? ''
+          DAP_TEST_COMMAND: !!js process.env.DAP_TEST_COMMAND ?? ''
+          DAP_OFFLINE: !!js process.env.DAP_OFFLINE ?? ''
+          DAP_MEMORY_IN_INSTRUCTIONS: !!js process.env.DAP_MEMORY_IN_INSTRUCTIONS ?? ''
